@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viet Local Closet AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Vietnam local womenswear stylist</p>
+          <h1>Viet Local Closet AI</h1>
+          <p>
+            Build a smarter closet from Vietnamese local brands, then get
+            outfit mixes, virtual fitting notes, and feedback-based picks for
+            your real week.
+          </p>
+        </div>
+        <div class="fit-stage" aria-label="Virtual outfit preview">
+          <div class="wardrobe-rail" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="mannequin">
+            <div class="head"></div>
+            <div class="neck"></div>
+            <div class="top" id="previewTop"></div>
+            <div class="waist"></div>
+            <div class="bottom" id="previewBottom"></div>
+            <div class="shoe-left"></div>
+            <div class="shoe-right"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="brand-strip">
+        <div>
+          <p class="eyebrow">Popular local-brand directions</p>
+          <h2>Tap a store to focus the closet</h2>
+        </div>
+        <div class="brand-tags" id="brandTags"></div>
+      </section>
+
+      <section class="workspace">
+        <form class="panel profile-panel" id="styleForm">
+          <div class="panel-heading">
+            <p class="eyebrow">Profile</p>
+            <h2>Your closet brief</h2>
+          </div>
+
+          <label>
+            Age range
+            <select id="ageRange">
+              <option value="18-24">18-24</option>
+              <option value="25-34" selected>25-34</option>
+              <option value="35-44">35-44</option>
+              <option value="45+">45+</option>
+            </select>
+          </label>
+
+          <label>
+            Main style
+            <select id="style">
+              <option value="feminine">Feminine / soft</option>
+              <option value="funky">Funky / street</option>
+              <option value="sporty">Sporty casual</option>
+              <option value="gown">Gown / occasion</option>
+              <option value="minimal">Minimal office</option>
+              <option value="resort">Resort / linen</option>
+            </select>
+          </label>
+
+          <label>
+            Work type
+            <select id="workType">
+              <option value="office">Office / client-facing</option>
+              <option value="creative">Creative studio</option>
+              <option value="hybrid" selected>Hybrid work</option>
+              <option value="student">Student / campus</option>
+              <option value="event">Events / hospitality</option>
+            </select>
+          </label>
+
+          <label>
+            Fit preference
+            <select id="fit">
+              <option value="relaxed">Relaxed</option>
+              <option value="tailored" selected>Tailored</option>
+              <option value="body-skimming">Body-skimming</option>
+              <option value="modest">Modest coverage</option>
+            </select>
+          </label>
+
+          <label>
+            Budget
+            <select id="budget">
+              <option value="accessible">Accessible</option>
+              <option value="mid" selected>Mid-range</option>
+              <option value="premium">Premium</option>
+            </select>
+          </label>
+
+          <fieldset>
+            <legend>Closet gaps</legend>
+            <label class="check"><input type="checkbox" value="tops" checked /> Tops</label>
+            <label class="check"><input type="checkbox" value="bottoms" /> Bottoms</label>
+            <label class="check"><input type="checkbox" value="dress" checked /> Dress</label>
+            <label class="check"><input type="checkbox" value="outerwear" /> Outerwear</label>
+          </fieldset>
+
+          <label>
+            Feedback from past outfits
+            <textarea id="feedback" rows="4" placeholder="Example: I like soft colors but need pieces I can wear to meetings. I dislike tight waistbands."></textarea>
+          </label>
+
+          <button type="submit">Generate recommendations</button>
+        </form>
+
+        <section class="results">
+          <div class="panel closet-score">
+            <div>
+              <p class="eyebrow">AI closet</p>
+              <h2 id="closetTitle">Soft office capsule</h2>
+            </div>
+            <div class="score-ring">
+              <span id="scoreValue">86</span>
+              <small>match</small>
+            </div>
+          </div>
+
+          <div class="panel store-focus" id="storeFocus"></div>
+
+          <div class="recommendation-grid" id="recommendationGrid"></div>
+
+          <div class="panel mix-panel">
+            <div class="panel-heading">
+              <p class="eyebrow">Mix / match</p>
+              <h2>Outfit formulas</h2>
+            </div>
+            <div id="mixList" class="mix-list"></div>
+          </div>
+        </section>
+      </section>
+
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
