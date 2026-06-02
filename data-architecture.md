@@ -554,3 +554,43 @@ How do I get there?
 ```
 
 The long-term opportunity is becoming an AI-powered shopping companion that understands personal style, local fashion ecosystems, store locations, promotions, and body fit—all through natural language and images.
+
+
+Example response
+```json
+{
+  "vibe": "minimalist streetwear",
+  "aesthetic": [
+    "clean",
+    "modern",
+    "urban"
+  ],
+  "garments": [
+    "oversized hoodie",
+    "cargo pants",
+    "sneakers"
+  ],
+  "primary_colors": [
+    "black",
+    "gray"
+  ],
+  "secondary_colors": [
+    "white"
+  ],
+  "pattern": "solid",
+  "materials": [
+    "cotton",
+    "polyester"
+  ],
+  "occasion": [
+    "casual",
+    "daily wear"
+  ],
+  "season": [
+    "fall",
+    "winter"
+  ],
+  "gender_presentation": "unisex",
+  "confidence": 0.92
+}
+```
